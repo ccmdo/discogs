@@ -719,7 +719,7 @@ class Discogs::Wrapper
   # @return [Hash] API response
   def raw(url, additional_params={})
     uri    = URI.parse(url)
-    params = CGI.parse(uri.query.to_s).merge(additional_params)
+    params = URI.decode_www_form(uri.query.to_s).to_h.merge(additional_params)
 
     query_and_build uri.path, params
   end
